@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingresa</title>
+
+    <link rel="stylesheet" href="/registerForm/loginstyle.css">
+    <script src="/registerForm/behavior.js"></script>
+
+    <!-- IMPORT POPPINS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    {{#if message}}
+    <!-- Mensaje flotante oculto por defecto -->
+    <div id="toast" class="toast hidden">{{message}}</div>
+    {{/if}}
+
+    <div class="content">
+        <div class="register-form-box">
+            <form class="form" action="/auth/register" method="post">
+                <span class="title">Registrate</span>
+                <span class="subtitle">Nos alegra que quieras ser parte de nuestra familia Caja Social.</span>
+
+                <div class="form-container">
+                    <input type="text" class="input" placeholder="Nombre" id="name" name="name" required>
+
+                    <input type="email" class="input" placeholder="Email" id="email" name="email" required>
+
+                    <input type="password" class="input" placeholder="Contraseña" id="pass" name="password" minlength="8" required>
+                </div>
+
+                <input class="sumbit-button" type="submit" value="Registrarse">
+            </form>
+            <div class="form-section">
+                <p class="text">
+                    ¿Ya tienes una cuenta?
+                    <span class="link goto-login">Ingresa aquí</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="login-form-box">
+            <form class="form" action="/auth/login" method="post">
+                <span class="title">Ingresa a tu cuenta</span>
+                <span class="subtitle">Bienvenid@ de vuelta.</span>
+
+                <div class="form-container">
+                    <input type="email" class="input" placeholder="Email" id="email" name="email" required>
+
+                    <input type="password" class="input" placeholder="Contraseña" id="pass" name="password" required>
+                </div>
+
+                <input class="sumbit-button" type="submit" value="Ingresar">
+            </form>
+            <div class="form-section">
+                <p class="text">
+                    ¿Aún no tienes cuenta?
+                    <span class="link goto-register">Crea una!</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
